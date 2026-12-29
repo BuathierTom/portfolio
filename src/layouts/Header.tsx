@@ -1,46 +1,64 @@
 'use client';
 
-import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import { useState } from 'react';
+import Image from 'next/image';
+import { LanguageSwitcher } from '@/components';
+import { useLanguage } from '@/contexts/LanguageContext';
 
-const Name = "<Tom BUATHIER />";
+const NAV_ENTRIES = [
+  { href: '#projects', labelKey: 'nav.projects' },
+  { href: '#about', labelKey: 'nav.about' },
+  { href: '#skills', labelKey: 'nav.skills' },
+  { href: '#contact', labelKey: 'nav.contact' },
+];
 
 function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
-  const toggleMenu = () => {
-    setMenuOpen(!isMenuOpen);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header>
-      <div className={`header__wrapper${isMenuOpen ? "--active" : ""}`}>
-        <h1 className="header__name">
-          <Link href="/">{Name}</Link>
-        </h1>
+    <header
+      className="header"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          closeMenu();
+        }
+      }}
+    >
+      <div className="header__bar">
+        <a href="#home" className="header__brand" onClick={closeMenu}>
+          <Image src="/img/layout/logo.webp" alt="" width={34} height={34} />
+          Tom Buathier
+        </a>
 
-        <div className="header__logo">
-          <Link href="/">
-            <Image
-              src="/img/layout/logo.webp"
-              alt="Tom Buathier"
-              width={50}
-              height={50}
-              className="header__logo-img"
-            />
-          </Link>
-        </div>
+        <nav
+          id="main-nav"
+          className={`header__nav${isMenuOpen ? ' header__nav--open' : ''}`}
+          aria-label={t('nav.label')}
+        >
+          {NAV_ENTRIES.map(({ href, labelKey }) => (
+            <a href={href} key={href} className="header__link" onClick={closeMenu}>
+              {t(labelKey)}
+            </a>
+          ))}
+        </nav>
 
-        <div className="header__socials">
-          <Link href="https://github.com/BuathierTom" target="_blank">
-            <GitHubIcon className="header__icon" />
-          </Link>
-          <Link href="https://www.linkedin.com/in/tom-buathier/" target="_blank">
-            <LinkedInIcon className="header__icon" />
-          </Link>
+        <div className="header__actions">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            className="header__menu-button"
+            aria-expanded={isMenuOpen}
+            aria-controls="main-nav"
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+          >
+            {t('nav.menu')}
+          </button>
+          <a href="#contact" className="btn btn--ochre header__cta" onClick={closeMenu}>
+            {t('nav.contactMe')}
+          </a>
         </div>
       </div>
     </header>
