@@ -5,7 +5,6 @@
   margin: 0 auto;
 }
 
-// Courbes de niveau en fond : $tone vaut "ink" ou "ochre"
 @mixin relief($tone, $opacity, $width, $left, $top) {
   &::before {
     content: "";
@@ -20,7 +19,6 @@
   }
 }
 
-// Capture d'écran inclinée en perspective
 @mixin tilted {
   transform: perspective(1800px) rotateY(-20deg) rotateX(8deg) rotateZ(3deg);
 }

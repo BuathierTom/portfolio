@@ -1,6 +1,5 @@
 @use "fonts" as *;
 
-// Titres en Archivo élargie
 @mixin display($size, $width: 125%, $spacing: -0.05em, $line-height: 0.96) {
   font-size: $size;
   font-weight: $semibold-font-weight;
