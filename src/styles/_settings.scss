@@ -6,12 +6,8 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-
-  &:has(dialog[open]) {
-    overflow: hidden;
-  }
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
@@ -43,10 +39,6 @@ textarea {
   font: inherit;
 }
 
-section {
-  scroll-margin-top: 60px;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -75,10 +67,6 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after,
