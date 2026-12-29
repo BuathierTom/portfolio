@@ -1,0 +1,79 @@
+@use "../themes" as *;
+
+$missions-padding: clamp(20px, 4.2vw, 52px);
+
+.missions__header {
+  position: relative;
+  overflow: clip;
+  padding: clamp(28px, 4vw, 48px) $missions-padding;
+  background-color: $ink;
+  color: $white;
+
+  @include relief("ochre", 0.34, 1500px, -10%, -160%);
+}
+
+.missions__date,
+.missions__title,
+.missions__role {
+  position: relative;
+}
+
+.missions__date {
+  color: $ochre;
+  font-weight: $semibold-font-weight;
+}
+
+.missions__title {
+  margin-top: 8px;
+  padding-right: 48px;
+
+  @include display(clamp(28px, 3.6vw, 46px), 122%, -0.04em, 1.08);
+}
+
+.missions__role {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: $medium-font-weight;
+}
+
+.missions__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: clamp(20px, 3vw, 36px) $missions-padding clamp(24px, 4vw, 48px);
+}
+
+.missions__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid $panel-border;
+  border-radius: $radius-md;
+  background-color: $panel;
+  font-size: 16px;
+  line-height: 1.5;
+
+  h3 {
+    @include display(19px, 114%, -0.02em, 1.25);
+  }
+}
+
+.missions__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.missions__stack {
+  margin-top: auto;
+  padding-top: 4px;
+  color: $ochre-dark;
+  font-weight: $semibold-font-weight;
+}
+
+@media (max-width: $breakpoints-720) {
+  .missions__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -16,15 +16,106 @@ const translations = {
     },
     home: {
       role: "Fullstack web developer",
-      intro: "I'm a computer science student at the University of Calais. I build complete web projects, from the interface to the API and the database.",
+      intro: "I'm a computer science student at the Université du Littoral Côte d'Opale. I build complete web projects, from the interface to the API and the database.",
       projectsButton: "See my projects",
       portraitAlt: "Portrait of Tom Buathier",
     },
     about: {
       title: "About",
-      lead: "I'm passionate about web development, and I've built many personal projects outside of my coursework, alongside my academic projects.",
-      studies: "I'm a computer science student at the University of Calais, about to start my master's degree in Free Software Engineering (I2L). After that, my goal is to work as a fullstack web developer.",
-      approach: "My projects range from fullstack web applications and API development to more experimental ideas. They reflect my technical skills and my curiosity for new technologies.",
+      lead: "I'm passionate about web development, and I build many personal projects alongside my studies and my work-study job.",
+      facts: {
+        now: {
+          title: "Today",
+          text: "Master's student in Free Software Engineering (I2L) and PHP Symfony developer on a work-study contract at Enetpartner.",
+        },
+        skills: {
+          title: "My skills",
+          text: "PHP and Symfony at work. TypeScript, React and Next.js on my personal projects.",
+        },
+        projects: {
+          title: "What I like to build",
+          text: "Fullstack web applications, APIs and more experimental ideas, out of curiosity for new technologies.",
+        },
+        goal: {
+          title: "My goal",
+          text: "To work as a fullstack web developer after my master's degree.",
+        },
+      },
+    },
+    journey: {
+      missionsButton: "See my most important work",
+      work: {
+        title: "Work experience",
+        enetpartner: {
+          name: "Enetpartner",
+          missions: {
+            erp: {
+              title: "Vscloud ERP development",
+              text: "Maintenance, bug fixes and development of business features.",
+            },
+            ai: {
+              title: "Artificial intelligence integration",
+              text: "Creation of a context-aware conversational assistant.",
+            },
+            system: {
+              title: "System administration",
+              text: "Configuration, hardening and deployment of application instances.",
+            },
+            healthcare: {
+              title: "Healthcare interoperability (ContactIDEL)",
+              text: "Connection of ContactIDEL to the Service d'Accès aux Soins (French healthcare access service), secure authentication and traceability of exchanges.",
+            },
+            signature: {
+              title: "Electronic signature",
+              text: "Integration of a system to manage, sign and track contracts.",
+            },
+            websites: {
+              title: "Redesign of the Enetpartner and Vscloud websites",
+              text: "Development of modern, responsive interfaces for both showcase websites.",
+            },
+          },
+          apprenticeship: {
+            title: "PHP Symfony developer, work-study",
+            date: "Sep 2024 - Present",
+            text: "Maintenance and development of business features for the Vscloud ERP.\nCreation of a context-aware conversational assistant with Azure OpenAI.\nSecure connection of ContactIDEL to the French healthcare access service.",
+            missionsTitle: "My work at Enetpartner",
+          },
+          internship: {
+            title: "Third-year BUT internship",
+            date: "Mar 2024 - Jun 2024",
+            text: "Creation of a Symfony starter project with the features of Vslink, to speed up the launch of new projects.",
+          },
+        },
+        log: {
+          name: "Laboratory of Oceanology and Geosciences (LOG)",
+          internship: {
+            title: "Second-year BUT internship",
+            date: "Apr 2023 - Jun 2023",
+            text: "Setup of an ERDDAP server and introduction to NetCDF, a scientific file type.\nDevelopment of Python scripts converting Excel files to NetCDF, with a view to replacing a PostgreSQL database.",
+          },
+        },
+      },
+      education: {
+        title: "Education",
+        ulco: {
+          name: "Université du Littoral Côte d'Opale",
+          master: {
+            title: "Master's degree in Computer Science",
+            date: "Sep 2025 - Aug 2027",
+            text: "Free Software Engineering (I2L), on a work-study contract at Enetpartner.",
+          },
+          licence: {
+            title: "Bachelor's degree in Computer Science",
+            date: "Sep 2024 - Aug 2025",
+            text: "On a work-study contract at Enetpartner.",
+          },
+          but: {
+            title: "BUT in Computer Science",
+            date: "2021 - 2024",
+            text: "Three-year university technology degree, with two internships at the LOG and Enetpartner.",
+          },
+        },
+      },
     },
     projects: {
       title: "Projects",
@@ -43,7 +134,7 @@ const translations = {
             "Client-side Fabric mod that brings the must-have features of 1.8.9-era Hypixel SkyBlock mods back to recent Minecraft versions, backed by a dedicated website and API.",
           date: "Feb 2025 - Present",
           additionalInfo:
-            "Personal project under active development, published on Modrinth with over 2,800 downloads.",
+            "Personal project under active development, published on Modrinth with over 3,000 downloads.",
           details: [
             {
               title: "Multi-version",
@@ -122,7 +213,7 @@ const translations = {
       viewModrinth: "View on Modrinth",
       links: "Links",
       newTab: "(new tab)",
-      closeDialog: "Close project details dialog",
+      closeDialog: "Close dialog",
     },
     contact: {
       title: "Contact me",
@@ -197,15 +288,106 @@ const translations = {
     },
     home: {
       role: "Développeur web fullstack",
-      intro: "Étudiant en informatique à l'Université de Calais, je développe des projets web complets, de l'interface à l'API et à la base de données.",
+      intro: "Étudiant en informatique à l'Université du Littoral Côte d'Opale, je développe des projets web complets, de l'interface à l'API et à la base de données.",
       projectsButton: "Voir mes projets",
       portraitAlt: "Portrait de Tom Buathier",
     },
     about: {
       title: "À propos",
-      lead: "Passionné par le développement web, je réalise de nombreux projets personnels en dehors de mes cours, en plus de mes projets universitaires.",
-      studies: "Je suis étudiant en informatique à l'Université de Calais et je m'apprête à commencer mon master en Ingénierie du Logiciel Libre (I2L). Ensuite, mon objectif est de travailler en tant que développeur web fullstack.",
-      approach: "Mes projets vont de l'application web fullstack et du développement d'API à des idées plus expérimentales. Ils reflètent mes compétences techniques et ma curiosité pour les nouvelles technologies.",
+      lead: "Passionné par le développement web, je réalise de nombreux projets personnels en plus de mes cours et de mon alternance.",
+      facts: {
+        now: {
+          title: "Aujourd'hui",
+          text: "Étudiant en master Ingénierie du Logiciel Libre (I2L) et développeur PHP Symfony en alternance chez Enetpartner.",
+        },
+        skills: {
+          title: "Mes compétences",
+          text: "PHP et Symfony en entreprise. TypeScript, React et Next.js sur mes projets personnels.",
+        },
+        projects: {
+          title: "Ce que j'aime créer",
+          text: "Des applications web fullstack, des API et des idées plus expérimentales, par curiosité pour les nouvelles technologies.",
+        },
+        goal: {
+          title: "Mon objectif",
+          text: "Travailler comme développeur web fullstack après mon master.",
+        },
+      },
+    },
+    journey: {
+      missionsButton: "Voir mes missions les plus importantes",
+      work: {
+        title: "Parcours professionnel",
+        enetpartner: {
+          name: "Enetpartner",
+          missions: {
+            erp: {
+              title: "Développement de l'ERP Vscloud",
+              text: "Maintenance, correction de bugs et développement de fonctionnalités métiers.",
+            },
+            ai: {
+              title: "Intégration d'intelligence artificielle",
+              text: "Création d'un assistant conversationnel contextualisé.",
+            },
+            system: {
+              title: "Administration système",
+              text: "Configuration, sécurisation et déploiement d'instances applicatives.",
+            },
+            healthcare: {
+              title: "Interopérabilité médicale (ContactIDEL)",
+              text: "Raccordement de ContactIDEL au Service d'Accès aux Soins, authentification sécurisée et traçabilité des échanges.",
+            },
+            signature: {
+              title: "Signature électronique",
+              text: "Intégration d'un système de gestion, de signature et de suivi des contrats.",
+            },
+            websites: {
+              title: "Refonte des sites Enetpartner et Vscloud",
+              text: "Développement d'interfaces modernes et responsives pour les deux sites vitrines.",
+            },
+          },
+          apprenticeship: {
+            title: "Développeur PHP Symfony en alternance",
+            date: "Sept. 2024 - Maintenant",
+            text: "Maintenance et développement de fonctionnalités métiers de l'ERP Vscloud.\nCréation d'un assistant conversationnel contextualisé avec Azure OpenAI.\nRaccordement sécurisé de ContactIDEL au Service d'Accès aux Soins.",
+            missionsTitle: "Mes missions chez Enetpartner",
+          },
+          internship: {
+            title: "Stage de 3e année de BUT",
+            date: "Mars 2024 - Juin 2024",
+            text: "Création d'une base de projet Symfony reprenant les fonctionnalités de Vslink, pour accélérer le démarrage des nouveaux projets.",
+          },
+        },
+        log: {
+          name: "Laboratoire d'Océanologie et de Géosciences (LOG)",
+          internship: {
+            title: "Stage de 2e année de BUT",
+            date: "Avr. 2023 - Juin 2023",
+            text: "Mise en place d'un serveur ERDDAP et prise en main de NetCDF, un type de fichier scientifique.\nDéveloppement de scripts Python pour convertir des fichiers Excel en NetCDF, en vue de remplacer une base PostgreSQL.",
+          },
+        },
+      },
+      education: {
+        title: "Formation",
+        ulco: {
+          name: "Université du Littoral Côte d'Opale",
+          master: {
+            title: "Master Informatique",
+            date: "Sept. 2025 - Août 2027",
+            text: "Ingénierie du Logiciel Libre (I2L), en alternance chez Enetpartner.",
+          },
+          licence: {
+            title: "Licence Informatique",
+            date: "Sept. 2024 - Août 2025",
+            text: "En alternance chez Enetpartner.",
+          },
+          but: {
+            title: "BUT Informatique",
+            date: "2021 - 2024",
+            text: "Formation en trois ans, avec deux stages au LOG puis chez Enetpartner.",
+          },
+        },
+      },
     },
     projects: {
       title: "Projets",
@@ -224,7 +406,7 @@ const translations = {
             "Mod Fabric côté client qui fait revenir sur les versions récentes de Minecraft les fonctionnalités incontournables des mods Hypixel SkyBlock de l'époque 1.8.9, accompagné d'un site web et d'une API dédiés.",
           date: "Fév. 2025 - Maintenant",
           additionalInfo:
-            "Projet personnel en développement actif, publié sur Modrinth où il dépasse les 2 800 téléchargements.",
+            "Projet personnel en développement actif, publié sur Modrinth où il dépasse les 3 000 téléchargements.",
           details: [
             {
               title: "Multi-versions",
@@ -303,7 +485,7 @@ const translations = {
       viewModrinth: "Voir sur Modrinth",
       links: "Liens",
       newTab: "(nouvel onglet)",
-      closeDialog: "Fermer la fenêtre des détails du projet",
+      closeDialog: "Fermer la fenêtre",
     },
     contact: {
       title: "Contactez-moi",

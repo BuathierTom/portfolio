@@ -1,0 +1,192 @@
+@use "../themes" as *;
+
+$dot-size: 16px;
+
+.journey {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: $radius-lg;
+
+  &--dark {
+    background-color: $ink;
+    color: $white;
+
+    @include relief("ochre", 0.2, max(150%, 2000px), -12%, -6%);
+
+    .journey__date {
+      color: $ochre;
+    }
+  }
+
+  &--light {
+    border: 1px solid $panel-border;
+    background-color: $panel;
+
+    .journey__date {
+      color: $ochre-dark;
+    }
+
+    .journey__text {
+      color: $text-soft;
+    }
+  }
+}
+
+.journey__title {
+  position: relative;
+
+  @include display(clamp(26px, 2.5vw, 36px), 122%, -0.035em, 1.1);
+}
+
+.journey__place {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin-top: clamp(28px, 2.8vw, 40px);
+}
+
+.journey__name {
+  font-size: 19px;
+  font-weight: $semibold-font-weight;
+  line-height: 1.4;
+}
+
+.journey__steps {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.journey__step {
+  position: relative;
+  padding: 0 0 30px 34px;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &:not(:last-child) {
+    flex: 1 0 auto;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: $dot-size;
+    height: $dot-size;
+    box-sizing: border-box;
+    border: 2px solid $ochre;
+    border-radius: 50%;
+  }
+
+  &--current::before {
+    background-color: $ochre;
+  }
+
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 6px + $dot-size;
+    bottom: -6px;
+    left: calc($dot-size / 2) - 1px;
+    width: 2px;
+    background-color: $ochre;
+  }
+}
+
+.journey__date {
+  font-size: 16px;
+  font-weight: $semibold-font-weight;
+}
+
+.journey__role {
+  margin-top: 4px;
+
+  @include display(21px, 115%, -0.02em, 1.25);
+}
+
+.journey__text {
+  max-width: 36em;
+  margin-top: 8px;
+  line-height: 1.5;
+
+  p + p {
+    margin-top: 6px;
+  }
+}
+
+.journey__stack {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: $semibold-font-weight;
+}
+
+.journey__button {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 10px 20px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+@media (min-width: #{$breakpoints-900 + 1px}) {
+  .journey {
+    padding: 26px 32px;
+  }
+
+  .journey__title {
+    font-size: clamp(26px, 2.2vw, 30px);
+  }
+
+  .journey__place {
+    margin-top: 20px;
+  }
+
+  .journey__steps {
+    margin-top: 14px;
+  }
+
+  .journey__step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    column-gap: 20px;
+    padding-bottom: 18px;
+  }
+
+  .journey__role,
+  .journey__text {
+    grid-column: 1 / -1;
+  }
+
+  .journey__role {
+    font-size: 19px;
+  }
+
+  .journey__text {
+    max-width: 40em;
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  .journey__stack {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .journey__button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 40px;
+    margin-top: 10px;
+  }
+}
