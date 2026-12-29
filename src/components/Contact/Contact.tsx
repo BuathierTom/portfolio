@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, type FormEvent } from 'react';
 import { useForm } from '@formspree/react';
+import { ExternalLink } from '@/components/ExternalLink';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-// Chrome ignores "off" for saved addresses, but shows no suggestion for a value it
-// does not know. The fields have no name either, so browsers keep no typing history.
 const NO_AUTOFILL = 'contact-form';
 
 const Contact = () => {
@@ -40,22 +39,8 @@ const Contact = () => {
 
         <div className="contact__columns">
           <div className="contact__socials">
-            <a
-              href="https://www.linkedin.com/in/tom-buathier/"
-              className="link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/BuathierTom"
-              className="link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
+            <ExternalLink href="https://www.linkedin.com/in/tom-buathier/">Linkedin</ExternalLink>
+            <ExternalLink href="https://github.com/BuathierTom">Github</ExternalLink>
           </div>
 
           <form className="contact__form" ref={formRef} onSubmit={onSubmit} autoComplete="off">

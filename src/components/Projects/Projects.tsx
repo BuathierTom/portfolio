@@ -1,6 +1,7 @@
 "use client";
 
 import { Cards } from '@/components/Cards';
+import { ExternalLink } from '@/components/ExternalLink';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const Projects = () => {
@@ -13,15 +14,7 @@ const Projects = () => {
           <h2 className="section-title">{t('projects.title')}</h2>
           <p className="projects__description">
             {t('projects.description')}{' '}
-            <a
-              href="https://github.com/BuathierTom"
-              className="link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-            .
+            <ExternalLink href="https://github.com/BuathierTom">Github</ExternalLink>.
           </p>
         </div>
 

@@ -1,0 +1,17 @@
+@use "../themes" as *;
+
+.external-link__end {
+  white-space: nowrap;
+}
+
+.external-link__arrow {
+  width: 0.62em;
+  height: 0.62em;
+  margin-left: 0.35em;
+  vertical-align: 0.06em;
+  transition: transform 0.25s $ease-out;
+
+  .external-link:hover & {
+    transform: translate(2px, -2px);
+  }
+}

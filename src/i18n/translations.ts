@@ -121,6 +121,7 @@ const translations = {
       viewSource: "View source",
       viewModrinth: "View on Modrinth",
       links: "Links",
+      newTab: "(new tab)",
       closeDialog: "Close project details dialog",
     },
     contact: {
@@ -301,6 +302,7 @@ const translations = {
       viewSource: "Voir le code",
       viewModrinth: "Voir sur Modrinth",
       links: "Liens",
+      newTab: "(nouvel onglet)",
       closeDialog: "Fermer la fenêtre des détails du projet",
     },
     contact: {
