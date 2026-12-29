@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type FormEvent } from 'react';
 import { useForm } from '@formspree/react';
+import { CopyEmail } from '@/components/CopyEmail';
 import { ExternalLink } from '@/components/ExternalLink';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -39,6 +40,7 @@ const Contact = () => {
 
         <div className="contact__columns">
           <div className="contact__socials">
+            <CopyEmail />
             <ExternalLink href="https://www.linkedin.com/in/tom-buathier/">Linkedin</ExternalLink>
             <ExternalLink href="https://github.com/BuathierTom">Github</ExternalLink>
           </div>

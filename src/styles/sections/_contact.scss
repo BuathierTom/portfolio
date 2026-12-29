@@ -2,7 +2,9 @@
 
 .contact {
   position: relative;
+  display: flex;
   overflow: clip;
+  min-height: 100svh;
   background-color: $ink;
   color: $white;
 
@@ -11,7 +13,11 @@
 
 .contact__content {
   position: relative;
-  padding: clamp(80px, 9vw, 144px) $gutter 24px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(96px, 9vw, 144px) $gutter 24px;
 
   @include container;
 }
@@ -25,18 +31,18 @@
 
 .contact__socials {
   display: flex;
-  flex: 1 1 280px;
+  flex: 0 1 auto;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 14px;
   min-width: 0;
 
-  @include display(clamp(24px, 2.4vw, 34px), 115%, -0.02em, 1.6);
+  @include display(clamp(19px, 1.6vw, 23px), 115%, -0.02em, 1.6);
 }
 
 .contact__form {
   display: flex;
-  flex: 2 1 520px;
+  flex: 1 1 440px;
   flex-direction: column;
   gap: 22px;
   min-width: 0;
@@ -71,7 +77,6 @@
       opacity: 1;
     }
 
-    // Le contour ocre remplace le liseré blanc global
     &:focus {
       border-color: $ochre;
       outline: none;
@@ -108,7 +113,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: clamp(64px, 7vw, 110px);
+  margin-top: auto;
+  padding-top: clamp(64px, 7vw, 110px);
   font-size: 16px;
   font-weight: $semibold-font-weight;
 
