@@ -23,17 +23,17 @@ Pour démarrer le serveur local :
 npm run dev
 ```
 
-Ensuite, rendez-vous sur ce lien : [http://localhost:5000/](http://localhost:5000/) 
+Ensuite, rendez-vous sur ce lien : [http://localhost:5435/](http://localhost:5435/) 
 
 ## Palette de couleurs  
 
 Voici les couleurs principales utilisées pour le design du portfolio :  
 
-| Couleur            | Code Hexadecimal                                              |
-| ------------------- | ------------------------------------------------------------ |
-| Noir (avec une pointe de bleu) | ![#07080F](https://via.placeholder.com/10/07080F?text=+) `#07080F` |
-| Bleu             | ![#1DA0FF](https://via.placeholder.com/10/1DA0FF?text=+) `#1DA0FF` |
-| Vert             | ![#22B460](https://via.placeholder.com/10/22B460?text=+) `#22B460` |
+| Couleur             | Code hexadécimal |
+| ------------------- | ---------------- |
+| Noir chaud          | `#17140D`        |
+| Ocre                | `#DBA010`        |
+| Blanc               | `#F6F6F3`        |
 
 ## License
 
