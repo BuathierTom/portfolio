@@ -125,7 +125,7 @@ const translations = {
         xenaddonsModrinth: "XenAddons features shown on Modrinth",
         hakurenComposition: "Team builder in Hakuren",
         hakurenPlayers: "Player list in Hakuren",
-        portfolioHome: "Home page of the first version of the portfolio",
+        portfolioHome: "Home page of the portfolio",
       },
       cards: {
         xenaddons: {
@@ -409,7 +409,7 @@ const translations = {
         xenaddonsModrinth: "Fonctionnalités de XenAddons présentées sur Modrinth",
         hakurenComposition: "Composition d'équipe dans Hakuren",
         hakurenPlayers: "Liste des joueurs dans Hakuren",
-        portfolioHome: "Page d'accueil de la première version du portfolio",
+        portfolioHome: "Page d'accueil du portfolio",
       },
       cards: {
         xenaddons: {

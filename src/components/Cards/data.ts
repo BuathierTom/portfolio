@@ -15,7 +15,6 @@ export type ProjectCard = {
   detailsKeys: string[];
   stack: string[];
   logo: string;
-  // The first shot sits in front on the card, the second one behind it.
   shots: ProjectShot[];
   modalShot: ProjectShot;
   link_site: string;
@@ -52,10 +51,10 @@ const hakurenPlayers: ProjectShot = {
 };
 
 const portfolioHome: ProjectShot = {
-  src: "/img/projects/portfolio-v1.webp",
+  src: "/img/projects/portfolio-v2.webp",
   altKey: "projects.shots.portfolioHome",
   width: 1500,
-  height: 938,
+  height: 900,
 };
 
 const projects: ProjectCard[] = [
@@ -93,7 +92,7 @@ const projects: ProjectCard[] = [
       "projects.cards.hakuren.details.2",
       "projects.cards.hakuren.details.3",
     ],
-    stack: ["React", "TypeScript", "SCSS", "Fastify", "MySQL"],
+    stack: ["React", "TypeScript", "Sass", "Fastify", "MySQL"],
     logo: "/img/projects/hakuren.webp",
     shots: [hakurenComposition, hakurenPlayers],
     modalShot: hakurenComposition,
