@@ -1,20 +1,20 @@
-// Themes
-@use "./themes";
-
 // Settings
 @use "settings";
 
 // Components
-@use "./components/navbar";
-@use "./components/cards";
+@use "./components/button";
+@use "./components/link";
+@use "./components/section-title";
 @use "./components/language-switcher";
-@use "./components/skills-showcase";
-
-// Pages
-@use "./pages/home";
-@use "./pages/about";
-@use "./pages/projects";
-@use "./pages/contact";
+@use "./components/cards";
+@use "./components/modal";
 
 // Layouts
 @use "./layouts/header";
+
+// Sections
+@use "./sections/hero";
+@use "./sections/projects";
+@use "./sections/about";
+@use "./sections/skills";
+@use "./sections/contact";

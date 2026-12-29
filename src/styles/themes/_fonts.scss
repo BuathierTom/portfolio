@@ -1,40 +1,6 @@
-// Font family
-$primary-font: 'Poppins';
+// Archivo est chargée dans src/app/layout.tsx avec next/font
+$primary-font: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
 
-// Font weight
 $regular-font-weight: 400;
-$bold-font-weight: 600;
-$light-font-weight: 300;
-$medium-font-weight: 200;
-$semibold-font-weight: 500;
-
-// Importation des polices
-@font-face {
-  font-family: $primary-font;
-  src: url('../../font/Poppins-Regular.otf');
-  font-weight: $regular-font-weight;
-}
-
-@font-face {
-  font-family: $primary-font;
-  src: url('../../font/Poppins-Bold.otf');
-  font-weight: $bold-font-weight;
-}
-
-@font-face {
-  font-family: $primary-font;
-  src: url('../../font/Poppins-Light.otf');
-  font-weight: $light-font-weight;
-}
-
-@font-face {
-  font-family: $primary-font;
-  src: url('../../font/Poppins-Medium.otf');
-  font-weight: $medium-font-weight;
-}
-
-@font-face {
-  font-family: $primary-font;
-  src: url('../../font/Poppins-SemiBold.otf');
-  font-weight: $semibold-font-weight;
-}
+$medium-font-weight: 500;
+$semibold-font-weight: 600;

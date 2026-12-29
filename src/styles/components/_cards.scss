@@ -1,543 +1,190 @@
 @use "../themes" as *;
 
-@keyframes modal-fade-in {
-  from {
-    opacity: 0;
-  }
+$stage-height: clamp(270px, 31vw, 440px);
 
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modal-slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.cards__grid {
+.cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3rem;
-}
-
-.card__preview-frame-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 1px solid $primary;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: rgba($background-color, 0.75);
-  transition: filter 0.4s ease;
-}
-
-.card__preview-frame {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1920px;
-  height: 1080px;
-  border: 0;
-  transform: translateX(-50%) scale(0.2);
-  transform-origin: top center;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-
-  &--loaded {
-    opacity: 1;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $grid-gap;
 }
 
 .card {
-  width: 400px;
-  height: 600px;
-  background-color: $background-color;
-  border: 1px solid $primary;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: 0.5s;
-  filter: drop-shadow(0 0 10px $primary) contrast(1) brightness(0.9);
-
-  .card__image {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 1.5rem;
-    position: relative;
-    overflow: hidden;
-
-    .card__image-overlay {
-      position: absolute;
-      inset: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem;
-      background-color: rgba($background-color, 0.85);
-      border: 1px solid rgba($primary, 0.4);
-      border-radius: 10px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-      color: $white;
-      text-decoration: none;
-      font-family: $primary-font;
-      font-weight: $font-weight-semi-bold;
-      letter-spacing: 0.04em;
-
-      span {
-        font-size: $font-size-sm;
-      }
-
-      svg {
-        width: 28px !important;
-        height: 28px !important;
-        fill: $white;
-      }
-    }
-
-    &:hover,
-    &:focus-within {
-      .card__preview-frame-wrapper {
-        filter: brightness(0.4);
-      }
-
-      .card__image-overlay {
-        opacity: 1;
-        visibility: visible;
-      }
-    }
-  }
-
-  .card__title {
-    h3 {
-      text-align: center;
-    }
-  }
-
-  .card__techs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: center;
-    align-items: center;
-    padding: 0.5rem;
-
-    .card__tech {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      svg {
-        width: 30px !important;
-        height: 30px !important;
-        background-color: white;
-        padding: 0.3rem;
-        border-radius: 20px;
-      }
-    }
-  }
-
-  .card__body {
-    flex-grow: 1;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    text-align: center;
-
-    .card__description {
-      p {
-        margin: 0;
-      }
-    }
-  }
-
-  .card__footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 1.5rem;
-
-    .card__footer-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .card__date {
-      background-color: $secondary;
-      border: 1px solid $secondary;
-      border-radius: 10px;
-      padding: 0.5rem;
-      color: $white;
-    }
-
-    .card__details-button {
-      border: 1px solid $primary;
-      border-radius: 10px;
-      padding: 0.5rem 0.75rem;
-      background-color: transparent;
-      color: $white;
-      cursor: pointer;
-      transition: background-color 0.3s ease, color 0.3s ease;
-
-      &:hover,
-      &:focus-visible {
-        background-color: $primary;
-        color: $background-color;
-      }
-    }
-
-    .card__links {
-      display: flex;
-      gap: 8px;
-
-      .card__link {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        svg {
-          width: 30px !important;
-          height: 30px !important;
-          fill: $white;
-        }
-      }
-    }
-  }
-
-  
-}
-
-.card__modal-overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: clamp(1rem, 4vw, 2rem);
-  background-color: rgba($background-color, 0.8);
-  backdrop-filter: blur(8px);
-  z-index: 1000;
-  animation: modal-fade-in 0.25s ease;
-}
-
-.card__modal {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: min(880px, 100%);
-  max-height: 90vh;
-  overflow: hidden;
-  background-color: $background-color;
-  border: 1px solid $primary;
-  border-radius: 10px;
-  box-shadow: 0 0 25px rgba($primary, 0.35);
-  animation: modal-slide-up 0.35s ease;
-}
+  overflow: clip;
+  border-radius: $radius-lg;
 
-.card__modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  z-index: 2;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 38px;
-  height: 38px;
-  background-color: rgba($background-color, 0.75);
-  border: 1px solid rgba($primary, 0.6);
-  border-radius: 50%;
-  color: $white;
-  font-size: 1.35rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  &--ochre {
+    background: $studio;
+    color: $ink;
 
-  svg {
-    pointer-events: none;
+    @include relief("ink", 0.2, max(118%, 1300px), -6%, -20%);
   }
 
-  &:hover,
-  &:focus-visible {
-    transform: scale(1.08);
-    background-color: $primary;
-  }
-}
-
-.card__modal-content {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding: 2rem;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: $primary transparent;
-}
-
-.card__modal-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-
-  h2 {
-    font-size: clamp(1.7rem, 3.4vw, 2.2rem);
-    line-height: $line-height-sm;
-  }
-}
-
-.card__modal-heading {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-right: 3rem;
-}
-
-.card__modal-logo {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-.card__modal-heading-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.card__modal-date {
-  padding: 0.35rem 0.85rem;
-  border-radius: 10px;
-  background-color: $secondary;
-  color: $white;
-  font-family: $primary-font;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-semi-bold;
-  filter: drop-shadow(0 0 8px rgba($secondary, 0.6));
-}
-
-.card__modal-description {
-  color: rgba($white, 0.85);
-  line-height: 1.7;
-}
-
-.card__modal-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: 2rem;
-}
-
-.card__modal-main,
-.card__modal-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-}
-
-.card__modal-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-
-  h3 {
-    color: $primary;
-    font-size: $font-size-xs;
-    font-weight: $font-weight-bold;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-}
-
-.card__modal-additional {
-  padding: 0.85rem 1rem;
-  border-left: 3px solid $secondary;
-  border-radius: 0 10px 10px 0;
-  background-color: rgba($secondary, 0.1);
-  color: rgba($white, 0.9);
-  line-height: 1.6;
-}
-
-.card__modal-highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-
-  li {
-    position: relative;
-    padding-left: 1.5rem;
-    color: rgba($white, 0.9);
-    font-size: $font-size-sm;
-    line-height: 1.6;
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0.6em;
-      left: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: $primary;
-      box-shadow: 0 0 8px $primary;
-    }
-  }
-}
-
-.card__modal-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.card__modal-stack-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.3rem;
-  border: 1px solid rgba($primary, 0.4);
-  border-radius: 999px;
-  background-color: rgba($primary, 0.1);
-}
-
-.card__modal-stack-icon {
-  display: inline-flex;
-
-  svg {
-    width: 26px !important;
-    height: 26px !important;
-    padding: 0.25rem;
-    border-radius: 50%;
+  &--light {
     background-color: $white;
+    color: $ink;
+  }
+
+  &--dark {
+    background-color: $ink-raised;
+    color: $white;
+
+    .card__stage {
+      @include relief("ochre", 0.4, 1100px, -20%, -20%);
+    }
+
+    .card__date {
+      color: $ochre;
+    }
   }
 }
 
-.card__modal-stack-label {
-  color: $white;
-  font-family: $primary-font;
-  font-size: $font-size-xs;
+.card__stage {
+  position: relative;
+  overflow: clip;
+  height: $stage-height;
 }
 
-.card__modal-links {
+.card__shot {
+  position: absolute;
+  height: auto;
+  border-radius: $radius-sm;
+  box-shadow: 0 40px 80px -18px rgba($ink, 0.55);
+  transition: transform 0.8s $ease-out;
+
+  @include tilted;
+
+  &--front {
+    top: 30%;
+    left: 6%;
+    z-index: 1;
+    width: 78%;
+  }
+
+  &--back {
+    top: 8%;
+    left: 36%;
+    width: 76%;
+  }
+
+  // Une seule capture : elle prend toute la largeur
+  &:only-child {
+    top: 20%;
+    left: 13%;
+    width: 92%;
+  }
+}
+
+.card:hover {
+  .card__shot--front {
+    transform: perspective(1800px) rotateY(-5deg) rotateX(2deg) rotateZ(0.5deg) translateY(-10px);
+  }
+
+  .card__shot--back {
+    transform: perspective(1800px) rotateY(-9deg) rotateX(3deg) rotateZ(1deg) translate(-14px, -4px);
+  }
+}
+
+// Pas de position ici : la zone cliquable du bouton doit couvrir toute la card
+.card__body {
+  z-index: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 44px);
 }
 
-.card__modal-action {
+.card__date,
+.card__stack {
+  font-weight: $semibold-font-weight;
+}
+
+.card__title {
+  @include display(clamp(38px, 4.4vw, 66px), 125%, -0.045em, 0.98);
+}
+
+.card__footer {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid $primary;
-  border-radius: 10px;
-  color: $white;
-  font-size: $font-size-sm;
-  font-weight: bold;
-  transition: 0.3s;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
 
-  &:hover,
-  &:focus-visible {
-    background-color: $primary;
-    color: $background-color;
-  }
+.card__stack {
+  flex: 1 1 160px;
+}
 
-  &--primary {
-    border-color: $secondary;
-    background-color: $secondary;
-    filter: drop-shadow(0 0 12px $secondary) contrast(1) brightness(0.8);
+.card__button {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
 
-    &:hover,
-    &:focus-visible {
-      border-color: $white;
-      background-color: $white;
-      color: $secondary;
-      filter: drop-shadow(0 0 12px $white) contrast(1) brightness(0.7);
-    }
-  }
-
-  .card__modal-action-icon {
-    width: 22px !important;
-    height: 22px !important;
-    flex-shrink: 0;
+  // Toute la card est cliquable
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
   }
 }
 
-@media (max-width: $breakpoints-950) {
-  .cards__grid {
-    grid-template-columns: repeat(1, 1fr);
-    gap: 1rem;
-    margin-top: 1rem;
-    width: 100%;
+// Premier projet en pleine largeur, texte à gauche et captures à droite
+.card--ochre {
+  grid-column: 1 / -1;
+  flex-direction: row-reverse;
+
+  .card__stage {
+    flex: 1.7 1 0;
+    overflow: visible;
+    height: clamp(300px, 45vw, 640px);
+  }
+
+  .card__body {
+    flex: 1 1 0;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .card__description {
+    font-weight: $medium-font-weight;
+  }
+
+  .card__footer {
+    flex: none;
+    align-items: center;
+  }
+
+  .card__shot--front {
+    top: 37%;
+    left: 4%;
+    width: 66%;
+  }
+
+  .card__shot--back {
+    top: 7%;
+    left: 34%;
+    width: 64%;
   }
 }
 
-@media (max-width: $breakpoints-768) {
-  .card__modal-content {
-    padding: 1.5rem;
+@media (max-width: $breakpoints-900) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .card__modal-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: $breakpoints-575) {
-  .card__modal {
-    max-height: 92vh;
+  .card__stage,
+  .card--ochre .card__stage {
+    flex: none;
+    height: clamp(270px, 62vw, 540px);
   }
 
-  .card__modal-content {
-    gap: 1.5rem;
-    padding: 1.25rem;
-  }
-
-  .card__modal-logo {
-    width: 56px;
-    height: 56px;
-  }
-}
-
-@media (max-width: $breakpoints-480) {
-  .card {
-    width: 350px;
-    height: 550px;
-
-    .card__body {
-      .card__description {
-        p {
-          font-size: $font-size-xs;
-        }
-      }
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card__modal-overlay,
-  .card__modal {
-    animation: none;
+  .card--ochre {
+    flex-direction: column;
   }
 }
