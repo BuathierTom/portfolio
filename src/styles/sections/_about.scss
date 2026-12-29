@@ -1,7 +1,7 @@
 @use "../themes" as *;
 
 .about {
-  padding: $section-space max(#{$gutter}, calc((100% - #{$container-width}) / 2 + #{$gutter})) clamp(72px, 8vw, 128px);
+  padding: $section-space max(#{$gutter}, calc((100% - #{$container-width}) / 2 + #{$gutter})) 0;
   background-color: $white;
 }
 
