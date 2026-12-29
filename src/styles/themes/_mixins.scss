@@ -1,0 +1,26 @@
+@use "layout" as *;
+
+@mixin container {
+  max-width: $container-width;
+  margin: 0 auto;
+}
+
+// Courbes de niveau en fond : $tone vaut "ink" ou "ochre"
+@mixin relief($tone, $opacity, $width, $left, $top) {
+  &::before {
+    content: "";
+    position: absolute;
+    top: $top;
+    left: $left;
+    width: $width;
+    aspect-ratio: 1800 / 1100;
+    background: url("/img/style/relief-#{$tone}.svg") center / 100% 100% no-repeat;
+    opacity: $opacity;
+    pointer-events: none;
+  }
+}
+
+// Capture d'écran inclinée en perspective
+@mixin tilted {
+  transform: perspective(1800px) rotateY(-20deg) rotateX(8deg) rotateZ(3deg);
+}

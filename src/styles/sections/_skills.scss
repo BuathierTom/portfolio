@@ -1,0 +1,84 @@
+@use "../themes" as *;
+
+.skills {
+  padding: 0 max(#{$gutter}, calc((100% - #{$container-width}) / 2 + #{$gutter})) $section-space;
+  background-color: $white;
+  scroll-margin-top: 120px;
+}
+
+.skills__title {
+  margin-bottom: clamp(28px, 3.4vw, 48px);
+}
+
+// Deux blocs sur la première ligne, trois sur la seconde
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: $grid-gap;
+}
+
+.skills-card {
+  grid-column: span 2;
+  padding: clamp(22px, 2.5vw, 36px);
+  border: 1px solid $panel-border;
+  border-radius: $radius-lg;
+  background-color: $panel;
+
+  &:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+.skills-card__title {
+  margin-bottom: 26px;
+
+  @include display(22px, 118%, -0.025em, 1.2);
+}
+
+.skills-card__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(146px, 30%), 1fr));
+  gap: 18px 14px;
+}
+
+.skills-card__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-weight: $semibold-font-weight;
+  line-height: 1.2;
+}
+
+.skills-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background-color: $tile;
+
+  svg {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+@media (max-width: $breakpoints-1024) {
+  .skills-card,
+  .skills-card:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .skills-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: $breakpoints-720) {
+  .skills-card,
+  .skills-card:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+}

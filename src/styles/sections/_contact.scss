@@ -1,0 +1,118 @@
+@use "../themes" as *;
+
+.contact {
+  position: relative;
+  overflow: clip;
+  background-color: $ink;
+  color: $white;
+
+  @include relief("ochre", 0.42, max(136%, 1900px), -24%, -6%);
+}
+
+.contact__content {
+  position: relative;
+  padding: clamp(80px, 9vw, 144px) $gutter 24px;
+
+  @include container;
+}
+
+.contact__columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px clamp(40px, 6vw, 96px);
+  margin-top: clamp(32px, 4.4vw, 64px);
+}
+
+.contact__socials {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+
+  @include display(clamp(24px, 2.4vw, 34px), 115%, -0.02em, 1.6);
+}
+
+.contact__form {
+  display: flex;
+  flex: 2 1 520px;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 44px);
+  border-radius: $radius-lg;
+  background-color: $ink-raised;
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 22px;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: $semibold-font-weight;
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid $field-border;
+    border-radius: $radius-sm;
+    background-color: $ink;
+    color: $white;
+    font-weight: $regular-font-weight;
+
+    &::placeholder {
+      color: $placeholder-color;
+      opacity: 1;
+    }
+
+    // Le contour ocre remplace le liseré blanc global
+    &:focus {
+      border-color: $ochre;
+      outline: none;
+      box-shadow: inset 0 0 0 1px $ochre;
+    }
+  }
+
+  input {
+    height: 58px;
+    padding: 0 18px;
+  }
+
+  textarea {
+    padding: 16px 18px;
+    resize: none;
+  }
+}
+
+.contact__submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.contact__status {
+  flex: 1 1 200px;
+  font-weight: $semibold-font-weight;
+}
+
+.contact__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(64px, 7vw, 110px);
+  font-size: 16px;
+  font-weight: $semibold-font-weight;
+
+  .link {
+    padding: 10px 0;
+  }
+}

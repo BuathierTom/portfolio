@@ -1,0 +1,232 @@
+@use "../themes" as *;
+
+$modal-padding: clamp(20px, 4.2vw, 52px);
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: clamp(14px, 5vh, 56px) 14px 32px;
+  border: 0;
+  background: transparent;
+  color: $ink;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background-color: rgba($ink, 0.82);
+    animation: modal-fade 0.3s ease;
+  }
+}
+
+.modal__panel {
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: clip;
+  border-radius: $radius-lg;
+  background-color: $white;
+  animation: rise 0.45s $ease-out;
+}
+
+.modal__stage {
+  position: relative;
+  overflow: clip;
+  height: clamp(230px, 34vw, 400px);
+
+  &--ochre {
+    background: $studio;
+
+    @include relief("ink", 0.2, 1300px, -10%, -40%);
+  }
+
+  &--light {
+    background-color: $stone;
+
+    @include relief("ink", 0.14, 1300px, -10%, -40%);
+
+    .modal__logo {
+      padding: 14px;
+      background-color: $panel;
+    }
+  }
+
+  &--dark {
+    background-color: $ink-raised;
+
+    @include relief("ochre", 0.4, 1300px, -10%, -40%);
+
+    .modal__logo {
+      padding: 18px;
+      background-color: $ink;
+    }
+  }
+}
+
+.modal__shot {
+  position: absolute;
+  top: 13%;
+  left: 37%;
+  width: 68%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 40px 80px -18px rgba($ink, 0.7);
+
+  @include tilted;
+}
+
+.modal__logo {
+  position: absolute;
+  bottom: clamp(20px, 3.4vw, 40px);
+  left: $modal-padding;
+  width: clamp(84px, 13vw, 148px);
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px -12px rgba($ink, 0.6);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid $ink-border;
+  border-radius: $radius-sm;
+  background-color: $ink;
+  color: $white;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $ink-hover;
+  }
+}
+
+.modal__content {
+  padding: clamp(24px, 4.2vw, 52px) $modal-padding;
+}
+
+.modal__date {
+  margin-bottom: 10px;
+  color: $ochre-dark;
+  font-weight: $semibold-font-weight;
+}
+
+.modal__title {
+  @include display(clamp(40px, 6vw, 80px));
+}
+
+.modal__description {
+  max-width: 34em;
+  margin-top: 26px;
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: $medium-font-weight;
+  line-height: 1.45;
+}
+
+.modal__columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 60px;
+  margin-top: 44px;
+}
+
+.modal__main {
+  flex: 2.2 1 400px;
+  min-width: 0;
+}
+
+.modal__aside {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 36px;
+  min-width: 0;
+}
+
+.modal__subtitle {
+  margin-bottom: 14px;
+
+  @include display(21px, 118%, -0.02em, 1.2);
+}
+
+.modal__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.modal__highlight {
+  padding: 20px;
+  border: 1px solid $panel-border;
+  border-radius: $radius-md;
+  background-color: $panel;
+
+  // Un dernier bloc seul sur sa ligne prend toute la largeur
+  &:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  h4 {
+    margin-bottom: 8px;
+
+    @include display(18px, 112%, -0.015em, 1.25);
+  }
+
+  p {
+    color: $text-soft;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+.modal__info {
+  margin-top: 20px;
+  color: $text-muted;
+}
+
+@media (max-width: $breakpoints-560) {
+  .modal__highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.modal__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    padding: 6px 14px;
+    border: 1px solid $tag-border;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: $medium-font-weight;
+  }
+}
+
+.modal__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .modal__subtitle {
+    margin-bottom: 4px;
+  }
+}

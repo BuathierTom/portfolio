@@ -1,0 +1,73 @@
+@use "../themes" as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  overflow: clip;
+  min-height: clamp(700px, min(60vw, 100svh), 1040px);
+  background: $studio;
+
+  @include relief("ink", 0.2, max(112%, 1200px), -12%, -8%);
+}
+
+.hero__portrait {
+  position: absolute;
+  right: clamp(-24px, 3.4vw, 64px);
+  bottom: 0;
+  width: clamp(414px, min(56vw, 94svh), 960px);
+  max-width: none;
+  height: auto;
+  animation: rise 0.9s $ease-out;
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+  padding: clamp(100px, 10vw, 148px) $gutter clamp(14px, 1.7vw, 26px);
+
+  @include container;
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 440px;
+}
+
+.hero__role {
+  @include display(clamp(25px, 2.3vw, 34px), 118%, -0.02em, 1.12);
+}
+
+.hero__text {
+  font-size: 18px;
+  font-weight: $medium-font-weight;
+  line-height: 1.5;
+}
+
+.hero__button {
+  margin-top: 6px;
+}
+
+.hero__name {
+  margin-left: -0.04em;
+  animation: rise 0.9s $ease-out;
+
+  @include display(min(7.6vw, 13.5svh, 112px), 125%, -0.05em, 0.94);
+}
+
+@media (max-width: $breakpoints-560) {
+  .hero__name {
+    font-size: 10vw;
+
+    br {
+      display: none;
+    }
+  }
+}

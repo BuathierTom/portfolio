@@ -1,0 +1,13 @@
+@use "../themes" as *;
+
+.link {
+  font-weight: $semibold-font-weight;
+  text-decoration: underline;
+  text-decoration-color: $ochre;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}

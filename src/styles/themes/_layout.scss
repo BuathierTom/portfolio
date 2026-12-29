@@ -1,0 +1,10 @@
+$container-width: 1440px;
+$gutter: clamp(14px, 2.8vw, 40px);
+$section-space: clamp(96px, 11vw, 176px);
+$grid-gap: clamp(14px, 1.9vw, 28px);
+
+$radius-lg: 20px;
+$radius-md: 14px;
+$radius-sm: 10px;
+
+$ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
