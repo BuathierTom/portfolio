@@ -6,30 +6,36 @@ const translations = {
       toggleLabel: "Switch language to French",
     },
     nav: {
-      home: "Home",
+      label: "Main navigation",
+      menu: "Menu",
       about: "About",
       projects: "Projects",
+      skills: "Skills",
       contact: "Contact",
+      contactMe: "Contact me",
     },
     home: {
-      greeting: "Hello 👋,",
-      nameIntro: "My name is <span class='highlight'>BUATHIER Tom</span>",
-      role: "I'm an IT student, <span class='highlight'>a fullstack developer</span>",
-      projectsButton: "MY PROJECTS",
+      role: "Fullstack web developer",
+      intro: "I'm a computer science student at the University of Calais. I build complete web projects, from the interface to the API and the database.",
+      projectsButton: "See my projects",
+      portraitAlt: "Portrait of Tom Buathier",
     },
     about: {
-      title: "About <span class='highlight'>Me</span>",
-      description: `<p>I'm a computer science student at the University of Calais, and I'm about to start my master's degree in Free Software Engineering (I2L). I'm passionate about web development, and I've built many personal projects outside of my coursework, alongside my academic projects.</p>
-<p>In the Projects section of my portfolio, you'll find a selection of my most important and interesting work. This includes major projects I've completed during my three years of study at the University of Calais, as well as several personal projects I've developed on my own initiative. These projects cover a wide range of topics, from fullstack web applications and API development to more experimental or passion-driven ideas. Each project reflects both my technical skills and my curiosity to explore new technologies outside the classroom. Feel free to explore this section to get a better idea of my experience and my approach to problem-solving.</p>
-<p>After completing my master's degree, my goal is to work as a fullstack web developer.</p>`,
-      skillsTitle: "My <span class='highlight'>Skills</span>",
-      frontTitle: "<span class='highlight'>Front-End</span> tools",
-      backTitle: "<span class='highlight'>Back-End</span> tools",
-      otherTitle: "<span class='highlight'>Other</span> tools",
+      title: "About",
+      lead: "I'm passionate about web development, and I've built many personal projects outside of my coursework, alongside my academic projects.",
+      studies: "I'm a computer science student at the University of Calais, about to start my master's degree in Free Software Engineering (I2L). After that, my goal is to work as a fullstack web developer.",
+      approach: "My projects range from fullstack web applications and API development to more experimental ideas. They reflect my technical skills and my curiosity for new technologies.",
     },
     projects: {
-      title: "My <span class='projects__title-highlight'>Projects</span>",
-      description: `Here's my projects section, where you can see my biggest projects from my student years. If you'd like to see more projects, please visit my <a href="https://github.com/BuathierTom" target="_blank" rel="noopener noreferrer">Github</a>.`,
+      title: "Projects",
+      description: "My biggest projects from the past few years. The others are on my",
+      shots: {
+        xenaddonsSite: "Sign-in page of the XenAddons website",
+        xenaddonsModrinth: "XenAddons features shown on Modrinth",
+        hakurenComposition: "Team builder in Hakuren",
+        hakurenPlayers: "Player list in Hakuren",
+        portfolioHome: "Home page of the first version of the portfolio",
+      },
       cards: {
         xenaddons: {
           title: "XenAddons",
@@ -39,23 +45,44 @@ const translations = {
           additionalInfo:
             "Personal project under active development, published on Modrinth with over 2,800 downloads.",
           details: [
-            "Single multi-version codebase covering Minecraft 1.21.11 to 26.3, managed with Stonecutter and Gradle (Kotlin DSL).",
-            "Nearly 50 features across dungeons, slayers, fishing and everyday tools: boss alerts, invincibility timers, warp shortcuts and more.",
-            "Website letting players add and edit their custom name and cosmetics, which are then displayed in game.",
-            "API built to fetch Auction House prices and show them in game, directly in item tooltips.",
+            {
+              title: "Multi-version",
+              text: "The same code covers Minecraft 1.21.11 to 26.3, with Stonecutter and Gradle.",
+            },
+            {
+              title: "Nearly 50 features",
+              text: "Dungeons, slayers, fishing and everyday tools: boss alerts, invincibility timers, warp shortcuts and more.",
+            },
+            {
+              title: "A website for players",
+              text: "They edit their custom name and cosmetics there, then see them in game.",
+            },
+            {
+              title: "Prices in game",
+              text: "An API fetches Auction House prices and shows them in item tooltips.",
+            },
           ],
         },
         portfolio: {
           title: "Portfolio",
           description:
-            "Portfolio created in Next.JS. An online resume highlighting my skills, achievements and projects, summarising my career path.",
+            "Portfolio built with Next.js. An online resume highlighting my skills, achievements and career path.",
           date: "Nov 2023 - Jan 2024",
           additionalInfo:
             "Personal visual identity centred on readability and accessibility, hosted and optimised on Vercel.",
           details: [
-            "Built with the latest Next.js app router to deliver performant, SEO-friendly pages.",
-            "Features modular sections (about, skills, projects, contact) powered by reusable components.",
-            "Implements responsive layouts and motion effects for a polished browsing experience.",
+            {
+              title: "Next.js App Router",
+              text: "Fast, SEO-friendly pages.",
+            },
+            {
+              title: "Modular sections",
+              text: "About, skills, projects and contact are built from reusable components.",
+            },
+            {
+              title: "Responsive and animated",
+              text: "The layout adapts to every screen, with motion effects.",
+            },
           ],
         },
         hakuren: {
@@ -66,17 +93,28 @@ const translations = {
           additionalInfo:
             "Full-stack personal project dedicated to Inazuma Eleven: Victory Road, with a catalogue of characters, passives and team crests imported into the database.",
           details: [
-            "Discord sign-in (OAuth2): the account is created on first login, and teams and the current draft are saved to it.",
-            "Technique previews so players can check each character's moves before building their team.",
-            "Installable web app that opens like a native application on mobile and desktop.",
-            "TypeScript monorepo with a React frontend and a Fastify API, a MySQL database managed with MikroORM and migrations applied automatically on every deployment.",
+            {
+              title: "Discord sign-in",
+              text: "The account is created on first login and keeps the player's teams and current draft.",
+            },
+            {
+              title: "Technique previews",
+              text: "Players can check each character's moves before building their team.",
+            },
+            {
+              title: "Installable app",
+              text: "It opens like a native application, on mobile and desktop.",
+            },
+            {
+              title: "TypeScript monorepo",
+              text: "A React frontend, a Fastify API and a MySQL database, migrated automatically on every deployment.",
+            },
           ],
         },
       },
     },
     cards: {
       details: "Details",
-      overlay: "Visit site",
       techStack: "Tech stack",
       highlights: "Project highlights",
       viewLive: "View live site",
@@ -86,22 +124,28 @@ const translations = {
       closeDialog: "Close project details dialog",
     },
     contact: {
-      title: "Contact <span class='highlight'>Me</span>",
+      title: "Contact me",
       nameLabel: "Name",
-      namePlaceholder: "Full Name",
+      namePlaceholder: "Full name",
       emailLabel: "Email",
       emailPlaceholder: "example@gmail.com",
       messageLabel: "Message",
       messagePlaceholder: "Hello Tom,",
       submit: "Send",
+      submitting: "Sending…",
       success: "Message sent successfully",
+      error: "Your message could not be sent. Check your email address and try again.",
+    },
+    footer: {
+      backToTop: "Back to top",
     },
     skills: {
+      title: "Skills",
       categories: {
         languages: "Core languages",
         frontend: "Front-end frameworks",
-        backend: "Back-end & databases",
-        devops: "DevOps & versioning",
+        backend: "Back-end and databases",
+        devops: "DevOps and versioning",
         tools: "Productivity tools",
       },
       items: {
@@ -142,30 +186,36 @@ const translations = {
       toggleLabel: "Passer le site en anglais",
     },
     nav: {
-      home: "Accueil",
+      label: "Navigation principale",
+      menu: "Menu",
       about: "À propos",
       projects: "Projets",
+      skills: "Compétences",
       contact: "Contact",
+      contactMe: "Me contacter",
     },
     home: {
-      greeting: "Bonjour 👋,",
-      nameIntro: "Je m'appelle <span class='highlight'>BUATHIER Tom</span>",
-      role: "Je suis étudiant en informatique, <span class='highlight'>développeur fullstack</span>",
-      projectsButton: "MES PROJETS",
+      role: "Développeur web fullstack",
+      intro: "Étudiant en informatique à l'Université de Calais, je développe des projets web complets, de l'interface à l'API et à la base de données.",
+      projectsButton: "Voir mes projets",
+      portraitAlt: "Portrait de Tom Buathier",
     },
     about: {
-      title: "À propos <span class='highlight'>de moi</span>",
-      description: `<p>Je suis étudiant en informatique à l'Université de Calais, et je m'apprête à commencer mon master en Ingénierie du Logiciel Libre (I2L). Je suis passionné par le développement web, et j'ai réalisé de nombreux projets personnels en dehors de mes cours, en plus de mes projets universitaires.</p>
-<p>Dans la section Projets de mon portfolio, vous trouverez une sélection de mes réalisations les plus importantes et les plus intéressantes. Cela inclut les projets majeurs que j'ai réalisés au cours de mes trois années d'études à l'Université de Calais, ainsi que plusieurs projets personnels que j'ai développés de ma propre initiative. Ces projets couvrent un large éventail de sujets, allant d'applications web fullstack et de développement d'API à des idées plus expérimentales ou motivées par la passion. Chaque projet reflète à la fois mes compétences techniques et ma curiosité pour explorer de nouvelles technologies en dehors du cadre académique. N'hésitez pas à parcourir cette section pour mieux comprendre mon expérience et ma manière d'aborder la résolution de problèmes.</p>
-<p>Après l'obtention de mon master, mon objectif est de travailler en tant que développeur web fullstack.</p>`,
-      skillsTitle: "Mes <span class='highlight'>compétences</span>",
-      frontTitle: "Outils <span class='highlight'>Front-End</span>",
-      backTitle: "Outils <span class='highlight'>Back-End</span>",
-      otherTitle: "Autres <span class='highlight'>outils</span>",
+      title: "À propos",
+      lead: "Passionné par le développement web, je réalise de nombreux projets personnels en dehors de mes cours, en plus de mes projets universitaires.",
+      studies: "Je suis étudiant en informatique à l'Université de Calais et je m'apprête à commencer mon master en Ingénierie du Logiciel Libre (I2L). Ensuite, mon objectif est de travailler en tant que développeur web fullstack.",
+      approach: "Mes projets vont de l'application web fullstack et du développement d'API à des idées plus expérimentales. Ils reflètent mes compétences techniques et ma curiosité pour les nouvelles technologies.",
     },
     projects: {
-      title: "Mes <span class='projects__title-highlight'>Projets</span>",
-      description: `Voici ma section projets, où vous trouverez mes réalisations les plus marquantes de ces dernières années. Pour découvrir davantage de projets, n'hésitez pas à visiter mon <a href="https://github.com/BuathierTom" target="_blank" rel="noopener noreferrer">Github</a>.`,
+      title: "Projets",
+      description: "Mes réalisations les plus marquantes de ces dernières années. Les autres sont sur mon",
+      shots: {
+        xenaddonsSite: "Page de connexion du site XenAddons",
+        xenaddonsModrinth: "Fonctionnalités de XenAddons présentées sur Modrinth",
+        hakurenComposition: "Composition d'équipe dans Hakuren",
+        hakurenPlayers: "Liste des joueurs dans Hakuren",
+        portfolioHome: "Page d'accueil de la première version du portfolio",
+      },
       cards: {
         xenaddons: {
           title: "XenAddons",
@@ -173,12 +223,24 @@ const translations = {
             "Mod Fabric côté client qui fait revenir sur les versions récentes de Minecraft les fonctionnalités incontournables des mods Hypixel SkyBlock de l'époque 1.8.9, accompagné d'un site web et d'une API dédiés.",
           date: "Fév. 2025 - Maintenant",
           additionalInfo:
-            "Projet personnel en développement actif, publié sur Modrinth où il dépasse les 2 800 téléchargements.",
+            "Projet personnel en développement actif, publié sur Modrinth où il dépasse les 2 800 téléchargements.",
           details: [
-            "Une seule base de code multi-versions, de Minecraft 1.21.11 à 26.3, gérée avec Stonecutter et Gradle (Kotlin DSL).",
-            "Près de 50 fonctionnalités réparties entre donjons, slayers, pêche et outils du quotidien : alertes de boss, timers d'invincibilité, raccourcis de warp…",
-            "Site web permettant aux joueurs d'ajouter et de modifier leur nom personnalisé et leurs cosmétiques, affichés ensuite en jeu.",
-            "Mise en place d'une API qui récupère les prix de l'Auction House pour les afficher en jeu, directement dans les infobulles des objets.",
+            {
+              title: "Multi-versions",
+              text: "Le même code couvre Minecraft 1.21.11 à 26.3, avec Stonecutter et Gradle.",
+            },
+            {
+              title: "Près de 50 fonctionnalités",
+              text: "Donjons, slayers, pêche et quotidien : alertes de boss, timers d'invincibilité, raccourcis de warp…",
+            },
+            {
+              title: "Un site pour les joueurs",
+              text: "Ils y modifient leur nom personnalisé et leurs cosmétiques, affichés ensuite en jeu.",
+            },
+            {
+              title: "Les prix en jeu",
+              text: "Une API récupère les prix de l'Auction House et les affiche dans les infobulles des objets.",
+            },
           ],
         },
         portfolio: {
@@ -189,9 +251,18 @@ const translations = {
           additionalInfo:
             "Identité visuelle personnelle axée sur la lisibilité et l’accessibilité, hébergée et optimisée sur Vercel.",
           details: [
-            "Construit avec le nouvel App Router de Next.js pour des pages performantes et optimisées SEO.",
-            "Dispose de sections modulaires (à propos, compétences, projets, contact) basées sur des composants réutilisables.",
-            "Propose des mises en page responsives et des effets de mouvement pour une expérience soignée.",
+            {
+              title: "App Router de Next.js",
+              text: "Des pages performantes et optimisées pour le SEO.",
+            },
+            {
+              title: "Sections modulaires",
+              text: "À propos, compétences, projets et contact reposent sur des composants réutilisables.",
+            },
+            {
+              title: "Responsive et animé",
+              text: "La mise en page s'adapte à chaque écran, avec des effets de mouvement.",
+            },
           ],
         },
         hakuren: {
@@ -202,17 +273,28 @@ const translations = {
           additionalInfo:
             "Projet personnel fullstack dédié à Inazuma Eleven: Victory Road, avec un catalogue de personnages, de passifs et d'écussons d'équipes importé en base.",
           details: [
-            "Connexion via Discord (OAuth2) : le compte est créé à la première connexion, et les équipes comme le brouillon en cours y sont sauvegardés.",
-            "Prévisualisation des techniques pour consulter les coups de chaque personnage avant de composer son équipe.",
-            "Web app installable qui s'ouvre comme une application native, sur mobile comme sur ordinateur.",
-            "Monorepo TypeScript avec un front React et une API Fastify, une base MySQL gérée avec MikroORM et des migrations appliquées automatiquement à chaque déploiement.",
+            {
+              title: "Connexion avec Discord",
+              text: "Le compte est créé à la première connexion et garde les équipes et le brouillon en cours.",
+            },
+            {
+              title: "Aperçu des techniques",
+              text: "Les coups de chaque personnage se consultent avant de composer son équipe.",
+            },
+            {
+              title: "Application installable",
+              text: "Elle s'ouvre comme une application native, sur mobile comme sur ordinateur.",
+            },
+            {
+              title: "Monorepo TypeScript",
+              text: "Un front React, une API Fastify et une base MySQL, migrée automatiquement à chaque déploiement.",
+            },
           ],
         },
       },
     },
     cards: {
       details: "Détails",
-      overlay: "Voir le site",
       techStack: "Stack technique",
       highlights: "Points clés du projet",
       viewLive: "Voir le site",
@@ -222,7 +304,7 @@ const translations = {
       closeDialog: "Fermer la fenêtre des détails du projet",
     },
     contact: {
-      title: "Contactez <span class='highlight'>moi</span>",
+      title: "Contactez-moi",
       nameLabel: "Nom",
       namePlaceholder: "Nom complet",
       emailLabel: "Email",
@@ -230,14 +312,20 @@ const translations = {
       messageLabel: "Message",
       messagePlaceholder: "Bonjour Tom,",
       submit: "Envoyer",
+      submitting: "Envoi en cours…",
       success: "Message envoyé avec succès",
+      error: "Votre message n'a pas pu être envoyé. Vérifiez votre adresse email et réessayez.",
+    },
+    footer: {
+      backToTop: "Retour en haut",
     },
     skills: {
+      title: "Compétences",
       categories: {
         languages: "Langages principaux",
         frontend: "Frameworks front-end",
-        backend: "Back-end & bases de données",
-        devops: "DevOps & versioning",
+        backend: "Back-end et bases de données",
+        devops: "DevOps et versioning",
         tools: "Outils de productivité",
       },
       items: {
